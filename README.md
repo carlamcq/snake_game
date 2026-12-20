@@ -86,16 +86,4 @@ Constantes ajustáveis no topo do arquivo:
 | `foods` | 10 | quantidade de comidas |
 | `max_length` | 256 | tamanho máximo da cobra |
 
-## Limitações conhecidas
 
-- Não há tempo real: a cobra só anda quando o jogador digita uma tecla.
-- A comida é sorteada sem checar se cai na posição inicial da cobra ou em outra comida, então pode haver menos de 10 comidas visíveis.
-- O jogo não tem tela de vitória: quando todas as comidas acabam, a cobra continua andando até bater.
-- Não há bloqueio de movimento reverso: com a cobra maior que 2 pedaços, ir para a direção oposta faz a cabeça entrar no corpo e dá Game Over.
-
-## Ideias para evoluir
-
-- Movimento automático em tempo real (modo não canônico do terminal com `termios`).
-- Gerar nova comida a cada vez que uma for comida.
-- Placar com recorde salvo em arquivo.
-- Tela de vitória e menu inicial.
