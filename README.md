@@ -1,6 +1,6 @@
 # Snake Game
 
-Jogo da cobrinha (Snake) feito em C, que roda direto no terminal. A cobra anda por um tabuleiro de 20x20 caracteres, come comida espalhada aleatoriamente e cresce a cada pedaço comido. O jogo termina quando ela bate na parede ou no próprio corpo.
+A Snake game written in C that runs directly in the terminal. The snake moves around a 20x20 character board, eats randomly placed food, and grows with every piece eaten. The game ends when the snake hits a wall or its own body.
 
 ```
 ####################
@@ -14,40 +14,42 @@ Jogo da cobrinha (Snake) feito em C, que roda direto no terminal. A cobra anda p
 Pontos: 0
 ```
 
-## Como jogar
+> Note: the on-screen messages (such as `Pontos:` and `Game Over!`) are in Portuguese.
 
-O jogo é por turnos: a cada tecla digitada, a cobra anda uma casa e o tabuleiro é redesenhado.
+## How to play
 
-| Tecla | Ação |
-|-------|------|
-| `w`   | move para cima |
-| `s`   | move para baixo |
-| `a`   | move para a esquerda |
-| `d`   | move para a direita |
-| qualquer outra | encerra o jogo |
+The game is turn-based: each key you type moves the snake one cell and redraws the board.
 
-Digite a tecla e aperte **Enter**. Dá para digitar várias teclas seguidas antes do Enter (por exemplo `ddds`): cada uma conta como um movimento.
+| Key | Action |
+|-----|--------|
+| `w` | move up |
+| `s` | move down |
+| `a` | move left |
+| `d` | move right |
+| any other key | quit the game |
 
-### Legenda do tabuleiro
+Type a key and press **Enter**. You can type several keys before pressing Enter (for example `ddds`): each one counts as one move.
 
-| Símbolo | Significado |
-|---------|-------------|
-| `@` | cabeça da cobra |
-| `*` | corpo da cobra |
-| `+` | comida |
-| `#` | parede |
+### Board legend
 
-### Regras
+| Symbol | Meaning |
+|--------|---------|
+| `@` | snake head |
+| `*` | snake body |
+| `+` | food |
+| `#` | wall |
 
-- A cobra começa na posição (5, 5) com tamanho 1.
-- Há 10 comidas em posições aleatórias, diferentes a cada partida.
-- Comer uma comida aumenta a cobra em 1 pedaço e soma 1 ponto.
-- O jogo acaba (Game Over) se a cabeça encostar na parede ou no corpo.
-- A pontuação final é mostrada ao fim da partida.
+### Rules
 
-## Como compilar e executar
+- The snake starts at position (5, 5) with length 1.
+- There are 10 pieces of food at random positions, different in every game.
+- Eating a piece of food adds 1 segment to the snake and 1 point to the score.
+- The game is over if the head touches a wall or the snake's body.
+- The final score is shown when the game ends.
 
-O código usa `termios.h` e `unistd.h`, então roda em **Linux, macOS ou WSL** (no Windows, use o WSL). É preciso ter um compilador C, como o `gcc`.
+## Building and running
+
+The code uses `termios.h` and `unistd.h`, so it runs on **Linux, macOS or WSL** (on Windows, use WSL). You need a C compiler such as `gcc`.
 
 ```bash
 git clone https://github.com/carlamcq/snake_game.git
@@ -56,34 +58,33 @@ gcc main.c -o snake
 ./snake
 ```
 
-## Estrutura do projeto
+## Project structure
 
 ```
 snake_game/
-├── main.c      # código-fonte do jogo
-├── snake       # binário já compilado (Linux x86-64)
-└── snake.exe   # binário já compilado (Linux x86-64, apesar da extensão)
+├── main.c      # game source code
+├── snake       # precompiled binary (Linux x86-64)
+└── snake.exe   # precompiled binary (Linux x86-64, despite the extension)
 ```
 
-Os dois binários são executáveis de Linux (ELF), não de Windows. Se não estiver em Linux x86-64, compile você mesma a partir do `main.c`.
+Both binaries are Linux (ELF) executables, not Windows ones. If you are not on Linux x86-64, compile from `main.c` yourself.
 
-## Como o código funciona
+## How the code works
 
-O laço principal em `main()` repete, a cada turno:
+The main loop in `main()` repeats the following every turn:
 
-1. `fill_board()`: monta o tabuleiro vazio com as paredes.
-2. `draw_food()` e `draw_snake()`: desenham a comida e a cobra.
-3. `print_board()`: imprime o tabuleiro e a pontuação.
-4. `read_keyboard()`: lê a tecla e move a cobra.
-5. `game_rules()`: verifica colisão com a parede, colisão com o próprio corpo e se a cobra comeu alguma comida.
+1. `fill_board()`: builds the empty board with walls.
+2. `draw_food()` and `draw_snake()`: draw the food and the snake.
+3. `print_board()`: prints the board and the score.
+4. `read_keyboard()`: reads a key and moves the snake.
+5. `game_rules()`: checks wall collision, self collision, and whether the snake ate any food.
 
-Constantes ajustáveis no topo do arquivo:
+Adjustable constants at the top of the file:
 
-| Constante | Valor | O que controla |
-|-----------|-------|----------------|
-| `columns` | 20 | largura do tabuleiro |
-| `rows` | 20 | altura do tabuleiro |
-| `foods` | 10 | quantidade de comidas |
-| `max_length` | 256 | tamanho máximo da cobra |
-
+| Constant | Value | Controls |
+|----------|-------|----------|
+| `columns` | 20 | board width |
+| `rows` | 20 | board height |
+| `foods` | 10 | number of food pieces |
+| `max_length` | 256 | maximum snake length |
 
