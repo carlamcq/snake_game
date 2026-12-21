@@ -1,90 +1,40 @@
-# Snake Game
+# Snake Game in C
 
-A Snake game written in C that runs directly in the terminal. The snake moves around a 20x20 character board, eats randomly placed food, and grows with every piece eaten. The game ends when the snake hits a wall or its own body.
+A Snake game written in C, first as a terminal version and then with a graphical interface using [raylib](https://www.raylib.com/).
 
-```
-####################
-#                  #
-#    +             #
-#                  #
-#    @    +        #
-#                  #
-#         +   +    #
-####################
-Pontos: 0
-```
+You play as a wizard collecting ghosts in a flooded sewer. Each ghost you catch joins your trail. Catch all of them to win, but don't touch the water or your own trail!
 
-> Note: the on-screen messages (such as `Pontos:` and `Game Over!`) are in Portuguese.
-
-## How to play
-
-The game is turn-based: each key you type moves the snake one cell and redraws the board.
+## Controls
 
 | Key | Action |
 |-----|--------|
-| `w` | move up |
-| `s` | move down |
-| `a` | move left |
-| `d` | move right |
-| any other key | quit the game |
+| W | Up |
+| A | Left |
+| S | Down |
+| D | Right |
+| ESC | Quit |
 
-Type a key and press **Enter**. You can type several keys before pressing Enter (for example `ddds`): each one counts as one move.
+## How to build (Linux)
 
-### Board legend
-
-| Symbol | Meaning |
-|--------|---------|
-| `@` | snake head |
-| `*` | snake body |
-| `+` | food |
-| `#` | wall |
-
-### Rules
-
-- The snake starts at position (5, 5) with length 1.
-- There are 10 pieces of food at random positions, different in every game.
-- Eating a piece of food adds 1 segment to the snake and 1 point to the score.
-- The game is over if the head touches a wall or the snake's body.
-- The final score is shown when the game ends.
-
-## Building and running
-
-The code uses `termios.h` and `unistd.h`, so it runs on **Linux, macOS or WSL** (on Windows, use WSL). You need a C compiler such as `gcc`.
+1. Install raylib ([instructions](https://github.com/raysan5/raylib/wiki/Working-on-GNU-Linux)).
+2. Compile and run:
 
 ```bash
-git clone https://github.com/carlamcq/snake_game.git
-cd snake_game
-gcc main.c -o snake
+gcc main.c -o snake -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
 ./snake
 ```
 
-## Project structure
+## Features
 
-```
-snake_game/
-├── main.c      # game source code
-├── snake       # precompiled binary (Linux x86-64)
-└── snake.exe   # precompiled binary (Linux x86-64, despite the extension)
-```
+- Continuous movement with a timer independent of the frame rate
+- Collision with walls and with the snake's own body
+- Score counter
+- Win condition when all food is collected
+- Custom pixel art sprites
 
-Both binaries are Linux (ELF) executables, not Windows ones. If you are not on Linux x86-64, compile from `main.c` yourself.
+## Credits
 
-## How the code works
-
-The main loop in `main()` repeats the following every turn:
-
-1. `fill_board()`: builds the empty board with walls.
-2. `draw_food()` and `draw_snake()`: draw the food and the snake.
-3. `print_board()`: prints the board and the score.
-4. `read_keyboard()`: reads a key and moves the snake.
-5. `game_rules()`: checks wall collision, self collision, and whether the snake ate any food.
-
-Adjustable constants at the top of the file:
-
-| Constant | Value | Controls |
-|----------|-------|----------|
-| `columns` | 20 | board width |
-| `rows` | 20 | board height |
-| `foods` | 10 | number of food pieces |
-| `max_length` | 256 | maximum snake length |
-
+- **Wizard sprite:** Philipp Lenssen, [outer-court.com](http://outer-court.com)
+- **Sewer tiles:** Art by MrBeast. Commissioned by OpenGameArt.org ([opengameart.org](http://opengameart.org))
+- **Ghost sprite:** [ansimuz.com](https://ansimuz.com)
+- **Library:** [raylib](https://www.raylib.com/) by Ramon Santamaria
